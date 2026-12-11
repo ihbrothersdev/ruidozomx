@@ -580,7 +580,7 @@ export async function updateSongProposal(input: UpdateSongProposalInput) {
 }
 
 /**
- * Free one of the band's 3 slots by removing a rola from its profile. Soft:
+ * Free one of the band's slots by removing a rola from its profile. Soft:
  * `songs.proposal_id` has no ON DELETE, so a real DELETE on an accepted proposal
  * fails on the FK — and admin/propuestas plus métricas would lose the history.
  * Same service-client + ownership-in-code pattern as updateSongProposal.

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { PROPOSAL_SLOTS } from '@/lib/supabase/proposals'
 import type { Role } from '@/lib/types'
 import ConnectionActions from './ConnectionActions'
 import ProposalActions from './ProposalActions'
@@ -62,7 +63,7 @@ export interface UserProposalSummary {
 interface DynamicModulesProps {
   role: Role
   roleProfile?: Record<string, unknown> | null
-  /** Latest proposals to display (cap to 3 from the page). */
+  /** Latest proposals to display (capped to PROPOSAL_SLOTS by the page). */
   songProposals?: SongProposalSummary[]
   /** Total proposals submitted by this user (across all time). */
   songProposalsCount?: number
@@ -158,7 +159,7 @@ export function computeVisibleDynamicEntries({
   const modules = ROLE_DYNAMIC_MODULES[role]
   if (!modules || modules.length === 0) return []
 
-  const proposalsToShow = songProposals.slice(0, 3)
+  const proposalsToShow = songProposals.slice(0, PROPOSAL_SLOTS)
   const proposalsTotal = songProposalsCount ?? songProposals.length
 
   const receivedTotal = receivedConnectionsCount ?? receivedConnections.length

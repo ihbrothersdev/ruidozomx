@@ -26,7 +26,7 @@ interface ProfileFeaturedSongsProps {
   songs: FeaturedSongView[]
   profileId: string
   /**
-   * Owner view: lists every live rola (not just the 3 that go public) and hangs
+   * Owner view: lists every live rola (not just the ones that go public) and hangs
    * the management affordances off each row — status, "+ MP3", editar, quitar.
    */
   manageable?: boolean
@@ -39,7 +39,7 @@ interface ProfileFeaturedSongsProps {
  * giving bands that aren't on the cassette a real stage. Link-only rolas fall
  * back to their external link.
  *
- * Publicly this shows at most 3 live proposals plus every cassette rola: bands
+ * Publicly this shows at most PROPOSAL_SLOTS live proposals plus every cassette rola: bands
  * grandfathered above the cap (one sits at 17) would otherwise turn it into a
  * wall. The owner sees all of them, since that's where they delete from.
  */

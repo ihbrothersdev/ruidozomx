@@ -1,4 +1,5 @@
 import { getProfileFeaturedSongs } from '@/lib/supabase/featured-songs'
+import { PROPOSAL_SLOTS } from '@/lib/supabase/proposals'
 import { createClient } from '@/lib/supabase/server'
 import { ROLE_LABELS, type Role } from '@/lib/types'
 import type { Metadata } from 'next'
@@ -106,7 +107,7 @@ export default async function PublicPerfilPage({ params }: Props) {
     role && ROLE_TABLE[role]
       ? supabase.from(ROLE_TABLE[role]).select('*').eq('profile_id', profile.id).single()
       : { data: null },
-    // Profile owner's song proposals (latest 3 for display) + total count for
+    // Profile owner's song proposals (latest PROPOSAL_SLOTS for display) + total count for
     // the badge. RLS only returns rows when the viewer is the proposal owner
     // or an admin — for everyone else both come back empty and the module is
     // auto-hidden by DynamicModules.
@@ -116,7 +117,7 @@ export default async function PublicPerfilPage({ params }: Props) {
       .eq('user_id', profile.id)
       .is('deleted_at', null)
       .order('created_at', { ascending: false })
-      .limit(3),
+      .limit(PROPOSAL_SLOTS),
     supabase
       .from('song_proposals')
       .select('*', { count: 'exact', head: true })
