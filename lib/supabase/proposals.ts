@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 
 /** How many rolas a band can have in flight at once. */
-export const PROPOSAL_SLOTS = 3
+export const PROPOSAL_SLOTS = 5
 
 /**
  * Statuses that occupy a slot. `accepted` is deliberately absent: once a rola
@@ -12,7 +12,7 @@ export const LIVE_PROPOSAL_STATUSES = ['pending', 'in_review'] as const
 
 /**
  * Why the band can't propose right now. Bands carried over from the old weekly
- * limit can sit well above the cap (one is at 17), so a flat "ya tienes 3" would
+ * limit can sit well above the cap (one is at 17), so a flat "ya tienes 5" would
  * be a lie — tell them exactly how many have to go. `inEditor` drops the pointer
  * to "editar perfil" for the one caller that already lives there.
  */
